@@ -1,0 +1,11 @@
+@startuml
+actor "Финансовый директор" as CFO
+rectangle "CounterpartyRisk Finance" {
+ usecase "Создать / изменить и рассчитать" as UC1
+ usecase "Сравнить два плана" as UC2
+ usecase "Сохранить / список / открыть" as UC3
+}
+CFO --> UC1
+CFO --> UC2
+CFO --> UC3
+@enduml
