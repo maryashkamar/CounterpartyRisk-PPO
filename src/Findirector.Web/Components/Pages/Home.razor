@@ -4,7 +4,7 @@
 @inject PlanService Service
 <PageTitle>CounterpartyRisk | Финансовый план</PageTitle>
 <main><nav><a href="/">Контрагенты</a> · <a href="/admin">Администрирование</a></nav>
-<header><span class="eyebrow">COUNTERPARTY RISK · ППО</span><h1>Прибыль есть. А деньги?</h1><p>План продаж компании контрагентам с отсрочкой оплаты на три месяца.</p><p class="muted">Обязательный модуль ППО. Учётные долги из реестра не добавляются к прогнозу автоматически.</p></header>
+<header><span class="eyebrow">COUNTERPARTY RISK · ППО</span><h1>Прогноз денежных потоков и задолженности контрагентов</h1><p>План продаж компании контрагентам с отсрочкой оплаты на три месяца.</p><p class="muted">Обязательный модуль ППО. Учётные долги из реестра не добавляются к прогнозу автоматически.</p></header>
 @if(error is not null){<div role="alert" class="error">@error</div>}
 @if(notice is not null){<div role="status" class="notice">@notice</div>}
 <section><h2>План</h2>
