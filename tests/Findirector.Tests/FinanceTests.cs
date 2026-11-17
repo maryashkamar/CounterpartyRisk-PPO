@@ -1,7 +1,7 @@
 using Findirector.Application;
 using Findirector.Domain;
-
-
+using Findirector.Infrastructure;
+using Microsoft.Data.Sqlite;
 using System.Text.Json;
 using Xunit;
 namespace Findirector.Tests;
@@ -65,4 +65,35 @@ public class FinanceTests
     [Fact] public void NegativeOpeningDebtRejected()=>Assert.Throws<ArgumentOutOfRangeException>(()=>new MonthCalculator().Calculate(new(1,0,0,0,0,0),0,-1));
     [Fact] public void ReorderedMonthsCalculatedChronologically()
     {var p=Samples.Control();var a=service.Forecast(p);var b=service.Forecast(p with{Months=p.Months.Reverse().ToArray()});Assert.Equal(JsonSerializer.Serialize(a),JsonSerializer.Serialize(b));}
+}
+public class StorageTests : IDisposable
+{
+    private readonly string directory=Path.Combine(Path.GetTempPath(),"counterparty-risk-tests-"+Guid.NewGuid());
+    private string Db=>Path.Combine(directory,"plans.db");
+    private static void EqualPlan(FinancialPlan a,FinancialPlan b)=>Assert.Equal(JsonSerializer.Serialize(a),JsonSerializer.Serialize(b));
+    [Fact] public void PersistenceAndUpdate()
+    {
+        var p=Samples.Control();p=p with{InitialCash=50000.01m,Months=p.Months.Select(m=>m with{Price=30000.01m,VariableCost=10000.01m,FixedCost=70000.01m}).ToArray()};
+        var other=Samples.Control(0);var first=new PlanService(new SqlitePlanRepository(Db));first.Save(p);first.Save(other);
+        var second=new PlanService(new SqlitePlanRepository(Db));var opened=second.Open(p.Id);EqualPlan(p,opened);
+        var f=second.Forecast(opened);Assert.Equal(new decimal[]{4999.98m,34999.97m,64999.96m},f.Months.Select(r=>r.EndingCash));Assert.Equal(89999.97m,f.TotalProfit);
+        Assert.Equal(JsonSerializer.Serialize(first.Forecast(p)),JsonSerializer.Serialize(f));
+        var updated=p with{Name="Обновлено",InitialCash=12.34m,Months=p.Months.Select(m=>m with{Quantity=7,Price=3.45m,VariableCost=1.23m,FixedCost=4.56m,PaymentPercent=100}).ToArray()};second.Save(updated);
+        Assert.Equal(2,second.List().Count);EqualPlan(updated,second.Open(p.Id));EqualPlan(other,second.Open(other.Id));
+    }
+    [Fact] public void InvalidSaveDoesNotChangeData()
+    {
+        var repository=new SqlitePlanRepository(Db);var p=Samples.Control();repository.Save(p);
+        Assert.Throws<PlanValidationException>(()=>repository.Save(p with{Name=""}));EqualPlan(p,repository.Open(p.Id)!);Assert.Single(repository.List());
+    }
+    [Fact] public void TransactionRollsBackOnFailure()
+    {
+        var repo=new SqlitePlanRepository(Db);var p=Samples.Control();repo.Save(p);
+        using(var c=new SqliteConnection(new SqliteConnectionStringBuilder{DataSource=Db}.ToString()))
+        {c.Open();using var cmd=c.CreateCommand();cmd.CommandText="CREATE TRIGGER fail_month BEFORE INSERT ON MonthPlans WHEN NEW.Number=2 BEGIN SELECT RAISE(ABORT,'test rollback'); END;";cmd.ExecuteNonQuery();}
+        Assert.Throws<SqliteException>(()=>repo.Save(p with{Name="Must roll back"}));EqualPlan(p,repo.Open(p.Id)!);
+    }
+    [Fact] public void MissingPlanGivesClearError()
+    {var service=new PlanService(new SqlitePlanRepository(Db));Assert.Throws<KeyNotFoundException>(()=>service.Open(Guid.NewGuid()));}
+    public void Dispose(){SqliteConnection.ClearAllPools();if(Directory.Exists(directory))Directory.Delete(directory,true);}
 }
