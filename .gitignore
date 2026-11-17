@@ -7,3 +7,6 @@ publish/
 .DS_Store
 
 ready/
+validation/git-tags.json
+
+ready/
