@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="16a842c0-8c02-4d08-86d3-d1bad0e12637" name="@MacBook-Air-Marianna 2026-11-17 13:43:02" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-17T13:43:02.3427430+03:00" queuing="2026-11-17T13:43:02.3427430+03:00" start="2026-11-17T13:43:01.7795350+03:00" finish="2026-11-17T13:43:02.3632800+03:00" />
+  <TestSettings name="default" id="1a8a4b7c-a6f6-491e-872e-0b737d70f8d0">
+    <Deployment runDeploymentRoot="_MacBook-Air-Marianna_2026-11-17_13_43_02" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="8896d079-deee-42af-ba7a-b89881bab5fa" testId="8c8d2470-dc88-4d9c-5c68-976c40afdc7b" testName="Findirector.Tests.MonthCalculatorTests.OpeningReceivables_AreCollectedWithoutAddingRevenue" computerName="MacBook-Air-Marianna" duration="00:00:00.0001403" startTime="2026-11-17T13:43:02.2858790+03:00" endTime="2026-11-17T13:43:02.2859090+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8896d079-deee-42af-ba7a-b89881bab5fa" />
+    <UnitTestResult executionId="70845395-2b0a-4247-b2ae-ce847df056c4" testId="e87866c5-4f06-58ab-102d-018a34593c7c" testName="Findirector.Tests.MonthCalculatorTests.ExactlyZeroCash_IsNotAFundingGap" computerName="MacBook-Air-Marianna" duration="00:00:00.0064354" startTime="2026-11-17T13:43:02.2678810+03:00" endTime="2026-11-17T13:43:02.2784500+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="70845395-2b0a-4247-b2ae-ce847df056c4" />
+    <UnitTestResult executionId="d6e32348-2283-45a9-aa5f-120ba884303f" testId="0a60835b-8ca5-7d22-8f92-45eb7c28b801" testName="Findirector.Tests.MonthCalculatorTests.PriceBelowUnitCost_ProducesAValidLoss" computerName="MacBook-Air-Marianna" duration="00:00:00.0001843" startTime="2026-11-17T13:43:02.2855790+03:00" endTime="2026-11-17T13:43:02.2856160+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d6e32348-2283-45a9-aa5f-120ba884303f" />
+    <UnitTestResult executionId="b9ad2659-ef6a-4609-9734-1b9868652b8a" testId="40c690a6-752d-97b3-e047-e3ed0b72ad4d" testName="Findirector.Tests.MonthCalculatorTests.HalfKopeck_RoundsPaymentButPreservesTotalRevenue" computerName="MacBook-Air-Marianna" duration="00:00:00.0001419" startTime="2026-11-17T13:43:02.2859820+03:00" endTime="2026-11-17T13:43:02.2860150+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b9ad2659-ef6a-4609-9734-1b9868652b8a" />
+    <UnitTestResult executionId="48e84e53-4808-41de-9398-f1f0f06e42ef" testId="5612ded9-0922-cbd5-96ab-20bf9d2d3de6" testName="Findirector.Tests.MonthCalculatorTests.RepeatedCalculation_DoesNotAccumulateOrChangeInput" computerName="MacBook-Air-Marianna" duration="00:00:00.0041718" startTime="2026-11-17T13:43:02.2854760+03:00" endTime="2026-11-17T13:43:02.2855060+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="48e84e53-4808-41de-9398-f1f0f06e42ef" />
+    <UnitTestResult executionId="d555abc7-d987-48a1-82e6-83333d16bea6" testId="777d8f40-b9c2-15de-5ac3-36456895b132" testName="Findirector.Tests.MonthCalculatorTests.HalfPayment_AvoidsTheFundingGap" computerName="MacBook-Air-Marianna" duration="00:00:00.0001131" startTime="2026-11-17T13:43:02.2857810+03:00" endTime="2026-11-17T13:43:02.2858100+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d555abc7-d987-48a1-82e6-83333d16bea6" />
+    <UnitTestResult executionId="463ef538-06c3-4fb6-993f-f6413ff43623" testId="b49ca051-2767-bf4d-3d7f-4bd91977a5cf" testName="Findirector.Tests.MonthCalculatorTests.DeferredPayment_CanLeaveProfitButNoCash" computerName="MacBook-Air-Marianna" duration="00:00:00.0003010" startTime="2026-11-17T13:43:02.2849840+03:00" endTime="2026-11-17T13:43:02.2850390+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="463ef538-06c3-4fb6-993f-f6413ff43623" />
+    <UnitTestResult executionId="bcfee203-97ba-4182-acd7-2700a4a0c70d" testId="42a040b5-a499-c088-7c2b-921e164218c6" testName="Findirector.Tests.MonthCalculatorTests.NoSales_StillHasFixedCosts" computerName="MacBook-Air-Marianna" duration="00:00:00.0001179" startTime="2026-11-17T13:43:02.2856860+03:00" endTime="2026-11-17T13:43:02.2857140+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bcfee203-97ba-4182-acd7-2700a4a0c70d" />
+    <UnitTestResult executionId="b453e8c3-ae16-4703-acf2-ae98d54e2712" testId="41618f44-dba3-67d9-0258-eb310cd3d577" testName="Findirector.Tests.MonthCalculatorTests.FullPayment_ProducesProfitAndCash" computerName="MacBook-Air-Marianna" duration="00:00:00.0001302" startTime="2026-11-17T13:43:02.2853640+03:00" endTime="2026-11-17T13:43:02.2853960+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b453e8c3-ae16-4703-acf2-ae98d54e2712" />
+    <UnitTestResult executionId="02f3b13e-eaf2-4137-91bf-00b2f51cd17f" testId="c6605de6-dac6-70c9-1805-7e915c6e5b28" testName="Findirector.Tests.MonthCalculatorTests.InvalidInputs_AreRejected" computerName="MacBook-Air-Marianna" duration="00:00:00.0009842" startTime="2026-11-17T13:43:02.3041230+03:00" endTime="2026-11-17T13:43:02.3041820+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="02f3b13e-eaf2-4137-91bf-00b2f51cd17f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Findirector.Tests.MonthCalculatorTests.DeferredPayment_CanLeaveProfitButNoCash" storage="/users/marianna/documents/codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/findirector-lab0-starter/tests/findirector.tests/bin/debug/net10.0/findirector.tests.dll" id="b49ca051-2767-bf4d-3d7f-4bd91977a5cf">
+      <Execution id="463ef538-06c3-4fb6-993f-f6413ff43623" />
+      <TestMethod codeBase="/Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/Findirector-Lab0-Starter/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Findirector.Tests.MonthCalculatorTests" name="DeferredPayment_CanLeaveProfitButNoCash" />
+    </UnitTest>
+    <UnitTest name="Findirector.Tests.MonthCalculatorTests.NoSales_StillHasFixedCosts" storage="/users/marianna/documents/codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/findirector-lab0-starter/tests/findirector.tests/bin/debug/net10.0/findirector.tests.dll" id="42a040b5-a499-c088-7c2b-921e164218c6">
+      <Execution id="bcfee203-97ba-4182-acd7-2700a4a0c70d" />
+      <TestMethod codeBase="/Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/Findirector-Lab0-Starter/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Findirector.Tests.MonthCalculatorTests" name="NoSales_StillHasFixedCosts" />
+    </UnitTest>
+    <UnitTest name="Findirector.Tests.MonthCalculatorTests.HalfKopeck_RoundsPaymentButPreservesTotalRevenue" storage="/users/marianna/documents/codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/findirector-lab0-starter/tests/findirector.tests/bin/debug/net10.0/findirector.tests.dll" id="40c690a6-752d-97b3-e047-e3ed0b72ad4d">
+      <Execution id="b9ad2659-ef6a-4609-9734-1b9868652b8a" />
+      <TestMethod codeBase="/Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/Findirector-Lab0-Starter/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Findirector.Tests.MonthCalculatorTests" name="HalfKopeck_RoundsPaymentButPreservesTotalRevenue" />
+    </UnitTest>
+    <UnitTest name="Findirector.Tests.MonthCalculatorTests.HalfPayment_AvoidsTheFundingGap" storage="/users/marianna/documents/codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/findirector-lab0-starter/tests/findirector.tests/bin/debug/net10.0/findirector.tests.dll" id="777d8f40-b9c2-15de-5ac3-36456895b132">
+      <Execution id="d555abc7-d987-48a1-82e6-83333d16bea6" />
+      <TestMethod codeBase="/Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/Findirector-Lab0-Starter/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Findirector.Tests.MonthCalculatorTests" name="HalfPayment_AvoidsTheFundingGap" />
+    </UnitTest>
+    <UnitTest name="Findirector.Tests.MonthCalculatorTests.ExactlyZeroCash_IsNotAFundingGap" storage="/users/marianna/documents/codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/findirector-lab0-starter/tests/findirector.tests/bin/debug/net10.0/findirector.tests.dll" id="e87866c5-4f06-58ab-102d-018a34593c7c">
+      <Execution id="70845395-2b0a-4247-b2ae-ce847df056c4" />
+      <TestMethod codeBase="/Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/Findirector-Lab0-Starter/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Findirector.Tests.MonthCalculatorTests" name="ExactlyZeroCash_IsNotAFundingGap" />
+    </UnitTest>
+    <UnitTest name="Findirector.Tests.MonthCalculatorTests.PriceBelowUnitCost_ProducesAValidLoss" storage="/users/marianna/documents/codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/findirector-lab0-starter/tests/findirector.tests/bin/debug/net10.0/findirector.tests.dll" id="0a60835b-8ca5-7d22-8f92-45eb7c28b801">
+      <Execution id="d6e32348-2283-45a9-aa5f-120ba884303f" />
+      <TestMethod codeBase="/Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/Findirector-Lab0-Starter/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Findirector.Tests.MonthCalculatorTests" name="PriceBelowUnitCost_ProducesAValidLoss" />
+    </UnitTest>
+    <UnitTest name="Findirector.Tests.MonthCalculatorTests.InvalidInputs_AreRejected" storage="/users/marianna/documents/codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/findirector-lab0-starter/tests/findirector.tests/bin/debug/net10.0/findirector.tests.dll" id="c6605de6-dac6-70c9-1805-7e915c6e5b28">
+      <Execution id="02f3b13e-eaf2-4137-91bf-00b2f51cd17f" />
+      <TestMethod codeBase="/Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/Findirector-Lab0-Starter/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Findirector.Tests.MonthCalculatorTests" name="InvalidInputs_AreRejected" />
+    </UnitTest>
+    <UnitTest name="Findirector.Tests.MonthCalculatorTests.FullPayment_ProducesProfitAndCash" storage="/users/marianna/documents/codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/findirector-lab0-starter/tests/findirector.tests/bin/debug/net10.0/findirector.tests.dll" id="41618f44-dba3-67d9-0258-eb310cd3d577">
+      <Execution id="b453e8c3-ae16-4703-acf2-ae98d54e2712" />
+      <TestMethod codeBase="/Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/Findirector-Lab0-Starter/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Findirector.Tests.MonthCalculatorTests" name="FullPayment_ProducesProfitAndCash" />
+    </UnitTest>
+    <UnitTest name="Findirector.Tests.MonthCalculatorTests.OpeningReceivables_AreCollectedWithoutAddingRevenue" storage="/users/marianna/documents/codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/findirector-lab0-starter/tests/findirector.tests/bin/debug/net10.0/findirector.tests.dll" id="8c8d2470-dc88-4d9c-5c68-976c40afdc7b">
+      <Execution id="8896d079-deee-42af-ba7a-b89881bab5fa" />
+      <TestMethod codeBase="/Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/Findirector-Lab0-Starter/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Findirector.Tests.MonthCalculatorTests" name="OpeningReceivables_AreCollectedWithoutAddingRevenue" />
+    </UnitTest>
+    <UnitTest name="Findirector.Tests.MonthCalculatorTests.RepeatedCalculation_DoesNotAccumulateOrChangeInput" storage="/users/marianna/documents/codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/findirector-lab0-starter/tests/findirector.tests/bin/debug/net10.0/findirector.tests.dll" id="5612ded9-0922-cbd5-96ab-20bf9d2d3de6">
+      <Execution id="48e84e53-4808-41de-9398-f1f0f06e42ef" />
+      <TestMethod codeBase="/Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/inputs/teacher/Findirector-Lab0-Starter/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Findirector.Tests.MonthCalculatorTests" name="RepeatedCalculation_DoesNotAccumulateOrChangeInput" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="8c8d2470-dc88-4d9c-5c68-976c40afdc7b" executionId="8896d079-deee-42af-ba7a-b89881bab5fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e87866c5-4f06-58ab-102d-018a34593c7c" executionId="70845395-2b0a-4247-b2ae-ce847df056c4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0a60835b-8ca5-7d22-8f92-45eb7c28b801" executionId="d6e32348-2283-45a9-aa5f-120ba884303f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="40c690a6-752d-97b3-e047-e3ed0b72ad4d" executionId="b9ad2659-ef6a-4609-9734-1b9868652b8a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5612ded9-0922-cbd5-96ab-20bf9d2d3de6" executionId="48e84e53-4808-41de-9398-f1f0f06e42ef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="777d8f40-b9c2-15de-5ac3-36456895b132" executionId="d555abc7-d987-48a1-82e6-83333d16bea6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b49ca051-2767-bf4d-3d7f-4bd91977a5cf" executionId="463ef538-06c3-4fb6-993f-f6413ff43623" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="42a040b5-a499-c088-7c2b-921e164218c6" executionId="bcfee203-97ba-4182-acd7-2700a4a0c70d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="41618f44-dba3-67d9-0258-eb310cd3d577" executionId="b453e8c3-ae16-4703-acf2-ae98d54e2712" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c6605de6-dac6-70c9-1805-7e915c6e5b28" executionId="02f3b13e-eaf2-4137-91bf-00b2f51cd17f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Список результатов" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Все загруженные результаты" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="10" executed="10" passed="10" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.0)
+[xUnit.net 00:00:00.05]   Discovering: Findirector.Tests
+[xUnit.net 00:00:00.08]   Discovered:  Findirector.Tests
+[xUnit.net 00:00:00.09]   Starting:    Findirector.Tests
+[xUnit.net 00:00:00.14]   Finished:    Findirector.Tests
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

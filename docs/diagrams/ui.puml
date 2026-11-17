@@ -1,0 +1,6 @@
+@startuml
+rectangle "План: название, деньги, месяцы" as Edit
+rectangle "Список / Открыть" as Open
+rectangle "Месячный отчёт + итоги" as Result
+rectangle "Сравнение двух планов" as Compare
+@enduml

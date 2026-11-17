@@ -1,0 +1,46 @@
+@page "/plans"
+@attribute [Authorize]
+@rendermode InteractiveServer
+@inject PlanService Service
+<PageTitle>CounterpartyRisk | Финансовый план</PageTitle>
+<main><nav><a href="/">Контрагенты</a> · <a href="/admin">Администрирование</a></nav>
+<header><span class="eyebrow">COUNTERPARTY RISK · ППО</span><h1>Прибыль есть. А деньги?</h1><p>План продаж компании контрагентам с отсрочкой оплаты на три месяца.</p><p class="muted">Обязательный модуль ППО. Учётные долги из реестра не добавляются к прогнозу автоматически.</p></header>
+@if(error is not null){<div role="alert" class="error">@error</div>}
+@if(notice is not null){<div role="status" class="notice">@notice</div>}
+<section><h2>План</h2>
+<div class="fields"><label>Название<input @bind="name" @bind:event="oninput" @bind:after="ClearResults" /></label><label>Начальные деньги, ₽<input inputmode="decimal" @bind="initial" @bind:event="oninput" @bind:after="ClearResults" /></label></div>
+<div class="scroll"><table><thead><tr><th>Месяц</th><th>Услуги, Q</th><th>Цена, ₽</th><th>Затраты на услугу, ₽</th><th>Постоянные, ₽</th><th>Оплата сразу, %</th></tr></thead><tbody>
+@foreach(var m in rows){<tr><th>@m.Number</th><td><input aria-label="@($"Месяц {m.Number}. Количество")" @bind="m.Q" @bind:event="oninput" @bind:after="ClearResults" /></td><td><input aria-label="@($"Месяц {m.Number}. Цена")" @bind="m.P" @bind:event="oninput" @bind:after="ClearResults" /></td><td><input aria-label="@($"Месяц {m.Number}. Переменные затраты")" @bind="m.V" @bind:event="oninput" @bind:after="ClearResults" /></td><td><input aria-label="@($"Месяц {m.Number}. Постоянные расходы")" @bind="m.F" @bind:event="oninput" @bind:after="ClearResults" /></td><td><input aria-label="@($"Месяц {m.Number}. Оплата")" @bind="m.A" @bind:event="oninput" @bind:after="ClearResults" /></td></tr>}
+</tbody></table></div>
+<div class="actions"><button @onclick="Calculate">Рассчитать</button><button class="secondary" @onclick="Save">Сохранить</button><button class="secondary" @onclick="New">Новый план</button></div>
+<div class="actions"><label>Сохранённый план<select @bind="openId"><option value="">Выбрать</option>@foreach(var p in saved){<option value="@p.Id">@p.Name</option>}</select></label><button class="secondary" @onclick="Open">Открыть</button></div>
+</section>
+@if(forecast is not null){<section><h2>Результат</h2><div class="scroll"><table><thead><tr><th>Месяц</th><th>Выручка</th><th>Марж. доход</th><th>Расходы</th><th>Прибыль</th><th>Поступления</th><th>Деньги</th><th>Долг</th></tr></thead><tbody>
+@foreach(var r in forecast.Months){<tr><th>@r.Number</th><td>@Money(r.Revenue)</td><td>@Money(r.ContributionMargin)</td><td>@Money(r.Expenses)</td><td>@Money(r.Profit)</td><td>@Money(r.Receipts)</td><td class="@(r.EndingCash<0 ? "negative" : "")">@Money(r.EndingCash) @if(r.EndingCash<0){<small>Не хватает денег</small>}</td><td>@Money(r.Receivables)</td></tr>}
+</tbody></table></div><div class="totals"><p>Прибыль <strong>@Money(forecast.TotalProfit) ₽</strong></p><p>Конечные деньги <strong>@Money(forecast.EndingCash) ₽</strong></p><p>Задолженность <strong>@Money(forecast.Receivables) ₽</strong></p><p>Нужно на старте дополнительно <strong>@Money(forecast.RequiredFunding) ₽</strong></p></div></section>}
+<section><h2>Сравнение</h2><p class="muted">Выбери два сохранённых плана.</p><div class="actions"><label>Первый план<select @bind="leftId" @bind:after="ClearComparison"><option value="">Выбрать</option>@foreach(var p in saved){<option value="@p.Id">@p.Name</option>}</select></label><label>Второй план<select @bind="rightId" @bind:after="ClearComparison"><option value="">Выбрать</option>@foreach(var p in saved){<option value="@p.Id">@p.Name</option>}</select></label><button @onclick="Compare">Сравнить</button></div>
+@if(comparison is not null){<div class="scroll"><table><thead><tr><th>Итоги, ₽</th><th>@leftName</th><th>@rightName</th></tr></thead><tbody><tr><th>Прибыль</th><td>@Money(comparison.Left.TotalProfit)</td><td>@Money(comparison.Right.TotalProfit)</td></tr><tr><th>Конечные деньги</th><td>@Money(comparison.Left.EndingCash)</td><td>@Money(comparison.Right.EndingCash)</td></tr><tr><th>Задолженность</th><td>@Money(comparison.Left.Receivables)</td><td>@Money(comparison.Right.Receivables)</td></tr><tr><th>Нужно на старте дополнительно</th><td>@Money(comparison.Left.RequiredFunding)</td><td>@Money(comparison.Right.RequiredFunding)</td></tr></tbody></table></div>}
+</section></main>
+@code {
+    private Guid id=Guid.NewGuid();
+    private string name="План продаж контрагентам", initial="50000", openId="", leftId="", rightId="", leftName="", rightName="";
+    private string? error, notice;
+    private List<Row> rows=Enumerable.Range(1,3).Select(n=>new Row{Number=n}).ToList();
+    private IReadOnlyList<PlanSummary> saved=Array.Empty<PlanSummary>();
+    private ForecastReport? forecast;
+    private ComparisonReport? comparison;
+    protected override void OnInitialized() => Attempt(()=>saved=Service.List());
+    private static string Money(decimal value)=>value.ToString("N2",CultureInfo.GetCultureInfo("ru-RU"));
+    private void ClearResults(){forecast=null;comparison=null;error=null;notice=null;}
+    private void ClearComparison(){comparison=null;error=null;notice=null;}
+    private void Attempt(Action action){error=null;notice=null;try{action();}catch(ArgumentException e){error=e.Message;}catch(KeyNotFoundException e){error=e.Message;}catch(Exception){error="Не удалось выполнить операцию. Проверь доступность файла базы данных и повтори.";}}
+    private static decimal ParseMoney(string text,string field){if(!decimal.TryParse(text.Trim().Replace(',','.'),NumberStyles.AllowLeadingSign|NumberStyles.AllowDecimalPoint,CultureInfo.InvariantCulture,out var value))throw new PlanValidationException(field,"нужно число, например 1000,50");return value;}
+    private static int ParseInt(string text,string field){if(!int.TryParse(text,out var value))throw new PlanValidationException(field,"нужно целое число");return value;}
+    private FinancialPlan Input()=>new(id,name,ParseMoney(initial,"Начальные деньги"),rows.Select(m=>new MonthPlan(m.Number,ParseInt(m.Q,$"Месяц {m.Number}. Количество"),ParseMoney(m.P,$"Месяц {m.Number}. Цена"),ParseMoney(m.V,$"Месяц {m.Number}. Переменные затраты"),ParseMoney(m.F,$"Месяц {m.Number}. Постоянные расходы"),ParseInt(m.A,$"Месяц {m.Number}. Оплата"))).ToArray());
+    private void Calculate(){ClearResults();Attempt(()=>forecast=Service.Forecast(Input()));}
+    private void Save(){ClearResults();Attempt(()=>{Service.Save(Input());saved=Service.List();notice="План сохранён";});}
+    private void New(){ClearResults();id=Guid.NewGuid();name="Новый план CounterpartyRisk";initial="50000";rows=Enumerable.Range(1,3).Select(n=>new Row{Number=n}).ToList();openId="";}
+    private void Open(){ClearResults();Attempt(()=>{if(!Guid.TryParse(openId,out var selected))throw new PlanValidationException("План","выбери сохранённый план");var p=Service.Open(selected);id=p.Id;name=p.Name;initial=p.InitialCash.ToString(CultureInfo.InvariantCulture);rows=p.Months.Select(m=>new Row{Number=m.Number,Q=m.Quantity.ToString(),P=m.Price.ToString(CultureInfo.InvariantCulture),V=m.VariableCost.ToString(CultureInfo.InvariantCulture),F=m.FixedCost.ToString(CultureInfo.InvariantCulture),A=m.PaymentPercent.ToString()}).ToList();});}
+    private void Compare(){ClearComparison();Attempt(()=>{if(!Guid.TryParse(leftId,out var l)||!Guid.TryParse(rightId,out var r))throw new PlanValidationException("Сравнение","выбери два плана");var left=Service.Open(l);var right=Service.Open(r);comparison=Service.Compare(left,right);leftName=left.Name;rightName=right.Name;});}
+    private sealed class Row{public int Number{get;set;}public string Q{get;set;}="5";public string P{get;set;}="30000";public string V{get;set;}="10000";public string F{get;set;}="70000";public string A{get;set;}="50";}
+}
