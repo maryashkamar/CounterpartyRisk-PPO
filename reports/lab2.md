@@ -4,7 +4,7 @@
 
 Проект «Учёт и анализ рисков контрагентов».
 
-Результат: выделены четыре слоя. SRP отделяет расчёт от UI, DIP позволяет менять хранилище через IPlanRepository. Прогноз переносит деньги и задолженность. Диаграммы components, domain, er в docs/diagrams.
+Я выделила Domain, Application, Infrastructure и Web. Зависимости направлены к предметной модели и контрактам.
 
 # ЛР2. Проектирование
 Документ и диаграммы подготовлены до кода.
@@ -56,3 +56,8 @@ Domain: Debtor, DebtPayment, DebtAnalysis, Portfolio, DebtCalculator. Applicatio
 Схема предметных данных: Accounts(Id,Login UNIQUE,Hash,Role,Active), Debtors(Id,Name,Phone,OriginalCents,Cents,Created,Due,Archived), Payments(Id,DebtorId FK,Cents,Date,Actor FK), Audit(Id,Actor FK,Action,Time). Денежные столбцы INTEGER, даты TEXT ISO 8601. FK включены. Архивирование не удаляет строки и связи.
 Платёж: BEGIN → проверка пользователя → условный UPDATE Cents=Cents−amount WHERE Cents>=amount → INSERT Payments → INSERT Audit → COMMIT. Любая ошибка откатывает все действия. Фактическая защита от одновременных платежей проверяется тестом ConcurrentPaymentsCannotOverdraw.
 CSV доступен авторизованным пользователям; финансовые и долговые данные не публикуются анонимно. Резервная копия только admin, POST с защитой от CSRF. Восстановление из бэкапа вручную при остановленном сервере.
+
+
+## Вывод
+
+Я выделила Domain, Application, Infrastructure и Web. Зависимости направлены к предметной модели и контрактам.

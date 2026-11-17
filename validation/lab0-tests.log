@@ -1,0 +1,13 @@
+  Определение проектов для восстановления...
+  Восстановлен /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab0/src/Findirector.Domain/Findirector.Domain.csproj (за 55 мс).
+  Восстановлен /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab0/src/Findirector.Console/Findirector.Console.csproj (за 61 мс).
+  Восстановлен /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab0/tests/Findirector.Tests/Findirector.Tests.csproj (за 199 мс).
+  Findirector.Domain -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab0/src/Findirector.Domain/bin/Debug/net10.0/Findirector.Domain.dll
+  Findirector.Tests -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab0/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll
+Тестовый запуск для /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab0/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll (.NETCoreApp,Version=v10.0)
+Версия VSTest 18.0.1 (arm64)
+
+Запуск выполнения тестов; подождите...
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+
+Пройден!   : не пройдено     0, пройдено    12, пропущено     0, всего    12, длительность 38 ms. - Findirector.Tests.dll (net10.0)

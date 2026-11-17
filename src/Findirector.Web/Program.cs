@@ -23,7 +23,7 @@ builder.Services.AddScoped<DebtService>();
 builder.Services.AddSingleton<IPlanRepository>(_=>new SqlitePlanRepository(database));
 builder.Services.AddScoped<PlanService>();
 var app=builder.Build();
-app.UseStaticFiles();app.UseAuthentication();app.UseAuthorization();app.UseAntiforgery();
+app.MapStaticAssets();app.UseStaticFiles();app.UseAuthentication();app.UseAuthorization();app.UseAntiforgery();
 app.MapGet("/login",(HttpContext context,IAntiforgery anti)=>{
  var token=anti.GetAndStoreTokens(context);var e=HtmlEncoder.Default;
  var error=context.Request.Query.ContainsKey("error")?"<p role='alert'>Неверный логин или пароль</p>":"";

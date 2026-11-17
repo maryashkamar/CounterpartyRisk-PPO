@@ -5,3 +5,5 @@
 *.db-wal
 publish/
 .DS_Store
+
+ready/

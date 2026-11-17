@@ -1,3 +1,4 @@
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 New-Item -ItemType Directory -Force validation | Out-Null

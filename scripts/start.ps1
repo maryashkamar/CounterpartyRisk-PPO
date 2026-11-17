@@ -1,3 +1,4 @@
+$env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
 $ErrorActionPreference = 'Stop'
 Set-Location (Join-Path $PSScriptRoot '..')
 if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) { throw 'Install .NET 10 SDK first.' }

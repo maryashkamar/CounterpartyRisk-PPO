@@ -1,0 +1,17 @@
+  Определение проектов для восстановления...
+  Восстановлен /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab4/src/Findirector.Console/Findirector.Console.csproj (за 76 мс).
+  Восстановлен /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab4/src/Findirector.Application/Findirector.Application.csproj (за 76 мс).
+  Восстановлен /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab4/src/Findirector.Domain/Findirector.Domain.csproj (за 70 мс).
+  Восстановлен /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab4/src/Findirector.Infrastructure/Findirector.Infrastructure.csproj (за 170 мс).
+  Восстановлен /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab4/tests/Findirector.Tests/Findirector.Tests.csproj (за 175 мс).
+  Findirector.Domain -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab4/src/Findirector.Domain/bin/Debug/net10.0/Findirector.Domain.dll
+  Findirector.Application -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab4/src/Findirector.Application/bin/Debug/net10.0/Findirector.Application.dll
+  Findirector.Infrastructure -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab4/src/Findirector.Infrastructure/bin/Debug/net10.0/Findirector.Infrastructure.dll
+  Findirector.Tests -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab4/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll
+Тестовый запуск для /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/.tools/verify-lab4/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll (.NETCoreApp,Version=v10.0)
+Версия VSTest 18.0.1 (arm64)
+
+Запуск выполнения тестов; подождите...
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+
+Пройден!   : не пройдено     0, пройдено    42, пропущено     0, всего    42, длительность 336 ms. - Findirector.Tests.dll (net10.0)
