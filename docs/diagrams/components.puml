@@ -1,0 +1,6 @@
+@startuml
+[UI] --> [Application]
+[Infrastructure] --> [Application]
+[Application] --> [Domain]
+note left of UI : Web регистрирует SQLite в Program.cs
+@enduml

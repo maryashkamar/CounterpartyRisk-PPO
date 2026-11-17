@@ -1,0 +1,17 @@
+@startuml
+entity Plans {
+ * Id : TEXT <<PK>>
+ Name : TEXT
+ InitialCents : INTEGER
+}
+entity MonthPlans {
+ * PlanId : TEXT <<PK,FK>>
+ * Number : INTEGER <<PK>>
+ Quantity : INTEGER
+ PriceCents : INTEGER
+ VariableCents : INTEGER
+ FixedCents : INTEGER
+ PaymentPercent : INTEGER
+}
+Plans ||--|{ MonthPlans : "ровно 3, транзакция"
+@enduml
