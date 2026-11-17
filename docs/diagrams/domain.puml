@@ -24,4 +24,5 @@ class MonthReport {
 }
 MonthCalculator ..> MonthPlan : принимает
 MonthCalculator ..> MonthReport : возвращает
+note right of MonthReport : ContributionMargin = Revenue - VariableCosts
 @enduml

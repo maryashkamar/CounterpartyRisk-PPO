@@ -9,6 +9,7 @@ public sealed record MonthReport(
     decimal ClosingCash,
     decimal ClosingReceivables)
 {
+    public decimal ContributionMargin => Revenue - VariableCosts;
     public decimal Expenses => VariableCosts + FixedCosts;
     public decimal Profit => Revenue - Expenses;
     public decimal FundingGap => Math.Max(0m, -ClosingCash);

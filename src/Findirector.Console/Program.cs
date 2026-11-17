@@ -27,3 +27,5 @@ foreach (int percent in new[] { 0, 50, 100 })
 }
 
 Console.WriteLine("\nСравните прибыль и деньги: что меняет срок оплаты?");
+
+Console.WriteLine("Маржинальный доход: " + new MonthCalculator().Calculate(new MonthPlan(5,30000m,10000m,70000m,50),50000m,0m).ContributionMargin);
