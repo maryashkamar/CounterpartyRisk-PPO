@@ -1,0 +1,13 @@
+{
+  "project_xml": "passed",
+  "reference_paths": "passed",
+  "risk_schema_sqlite": "passed",
+  "conditional_payment_sql": "passed",
+  "role_constraint_sql": "passed",
+  "independent_financial_examples": "passed",
+  "dotnet_build": "PASS_0_ERRORS_0_WARNINGS",
+  "xunit": "PASS_67_OF_67",
+  "browser_e2e": "PASS_SCENARIOS_IN_VERIFICATION_MD",
+  "git_history": "BASELINE_AND_LAB0_TO_LAB5",
+  "original_teacher_tests": "BYTE_IDENTICAL_10_OF_10_PASS"
+}

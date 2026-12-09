@@ -1,0 +1,18 @@
+@page "/admin"
+@attribute [Authorize(Roles="admin")]
+@rendermode InteractiveServer
+@inject DebtService Service
+@inject AuthenticationStateProvider Authentication
+<PageTitle>Администрирование</PageTitle>
+<main><nav><a href="/">Контрагенты</a> · <a href="/plans">Финансовые планы</a></nav><h1>Администрирование</h1>@if(error is not null){<div role="alert" class="error">@error</div>}
+<section><h2>Пользователи</h2><table><thead><tr><th>Логин</th><th>Роль</th><th>Статус</th><th>Действие</th></tr></thead><tbody>@foreach(var a in accounts){<tr><td>@a.Login</td><td>@a.Role</td><td>@(a.Active?"Активен":"Отключён")</td><td>@if(a.Active&&a.Id!=actor){<button class="secondary" @onclick="()=>Disable(a.Id)">Отключить</button>}</td></tr>}</tbody></table><h3>Добавить пользователя</h3><div class="fields"><label>Логин<input @bind="login" /></label><label>Пароль от 10 символов<input type="password" @bind="password" autocomplete="new-password" /></label><label>Роль<select @bind="role"><option value="manager">Менеджер</option><option value="admin">Администратор</option></select></label></div><button @onclick="Add">Добавить</button></section>
+<section><h2>Резервная копия</h2><p>Копия SQLite содержит все планы, долги, платежи, пользователей и журнал. Храните её как конфиденциальный файл.</p><form method="post" action="/backup"><AntiforgeryToken/><button>Скачать резервную копию</button></form></section>
+<section><h2>Последние 200 действий</h2><div class="scroll"><table><thead><tr><th>Время UTC</th><th>Пользователь</th><th>Действие</th></tr></thead><tbody>@foreach(var a in audit){<tr><td>@a.Time</td><td>@a.Login</td><td>@a.Action</td></tr>}</tbody></table></div></section></main>
+@code {
+ long actor;string login="",password="",role="manager";string? error;IReadOnlyList<Account> accounts=Array.Empty<Account>();IReadOnlyList<AuditItem> audit=Array.Empty<AuditItem>();
+ protected override async Task OnInitializedAsync(){var s=await Authentication.GetAuthenticationStateAsync();actor=long.Parse(s.User.FindFirstValue(ClaimTypes.NameIdentifier)!);Run(Load);}
+ void Load(){accounts=Service.Accounts(actor);audit=Service.Audit(actor);}
+ void Run(Action a){error=null;try{a();}catch(ArgumentException e){error=e.Message;}catch(UnauthorizedAccessException e){error=e.Message;}catch(Exception){error="Ошибка доступа к базе данных";}}
+ void Add()=>Run(()=>{Service.AddAccount(actor,login,Passwords.Hash(password),role);login=password="";Load();});
+ void Disable(long id)=>Run(()=>{Service.Disable(actor,id);Load();});
+}

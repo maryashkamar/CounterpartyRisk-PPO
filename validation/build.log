@@ -1,0 +1,14 @@
+  Определение проектов для восстановления...
+  Все проекты обновлены для восстановления.
+  Findirector.Domain -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/CounterpartyRisk.PPO/src/Findirector.Domain/bin/Debug/net10.0/Findirector.Domain.dll
+  Findirector.Application -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/CounterpartyRisk.PPO/src/Findirector.Application/bin/Debug/net10.0/Findirector.Application.dll
+  Findirector.Console -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/CounterpartyRisk.PPO/src/Findirector.Console/bin/Debug/net10.0/Findirector.Console.dll
+  Findirector.Infrastructure -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/CounterpartyRisk.PPO/src/Findirector.Infrastructure/bin/Debug/net10.0/Findirector.Infrastructure.dll
+  Findirector.Web -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/CounterpartyRisk.PPO/src/Findirector.Web/bin/Debug/net10.0/Findirector.Web.dll
+  Findirector.Tests -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/CounterpartyRisk.PPO/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll
+
+Сборка успешно завершена.
+    Предупреждений: 0
+    Ошибок: 0
+
+Прошло времени 00:00:04.90

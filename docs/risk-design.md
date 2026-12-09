@@ -1,0 +1,7 @@
+# Архитектура модуля контрагентов
+Domain: Debtor, DebtPayment, DebtAnalysis, Portfolio, DebtCalculator. Application: Account, AuditItem, IDebtRepository, DebtService. Infrastructure: DebtRepository, Passwords. UI: Debtors.razor, Admin.razor, серверные маршруты входа/выхода/CSV/бэкапа.
+Пароли хешируются PBKDF2 SHA256, 210000 итераций, случайная соль 16 байт, результат 32 байта; сравнение constant-time. Нет паролей по умолчанию. Первое создание admin происходит в транзакции при пустой Accounts.
+Права проверяются в Application и повторно внутри транзакций записи репозитория. Cookie проверяет активность пользователя при HTTP-запросах, интерактивные операции повторно вызывают Require. Все сотрудники работают с общим портфелем и общими финансовыми планами.
+Схема предметных данных: Accounts(Id,Login UNIQUE,Hash,Role,Active), Debtors(Id,Name,Phone,OriginalCents,Cents,Created,Due,Archived), Payments(Id,DebtorId FK,Cents,Date,Actor FK), Audit(Id,Actor FK,Action,Time). Денежные столбцы INTEGER, даты TEXT ISO 8601. FK включены. Архивирование не удаляет строки и связи.
+Платёж: BEGIN → проверка пользователя → условный UPDATE Cents=Cents−amount WHERE Cents>=amount → INSERT Payments → INSERT Audit → COMMIT. Любая ошибка откатывает все действия. Фактическая защита от одновременных платежей проверяется тестом ConcurrentPaymentsCannotOverdraw.
+CSV доступен авторизованным пользователям; финансовые и долговые данные не публикуются анонимно. Резервная копия только admin, POST с защитой от CSRF. Восстановление из бэкапа вручную при остановленном сервере.

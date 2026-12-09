@@ -1,0 +1,32 @@
+@page "/"
+@attribute [Authorize]
+@rendermode InteractiveServer
+@inject DebtService Service
+@inject AuthenticationStateProvider Authentication
+<PageTitle>Учёт и анализ рисков контрагентов</PageTitle>
+<main><nav><a href="/plans">Финансовые планы</a> · <a href="/admin">Администрирование</a> · <a href="/export.csv">Экспорт CSV</a><form method="post" action="/logout"><AntiforgeryToken/><button class="secondary">Выйти</button></form></nav>
+<header><span class="eyebrow">ППО · УЧЁТ ЗАДОЛЖЕННОСТИ</span><h1>Риски контрагентов</h1><p>Остатки долгов, платежи и интервалы просрочки. Дата анализа: @today.ToString("dd.MM.yyyy") (UTC).</p></header>
+@if(error is not null){<div class="error" role="alert">@error</div>}
+@if(summary is not null){<section><h2>Портфель задолженности</h2><div class="totals"><p>Общий долг<strong>@M(summary.Total) ₽</strong></p><p>Просроченный долг<strong>@M(summary.Overdue) ₽</strong></p><p>Доля просрочки<strong>@M(summary.OverduePercent)%</strong></p></div>@if(summary.Total==0){<p>Задолженности нет</p>}<p class="muted">Интервалы показывают длительность просрочки, а не вероятность невозврата.</p></section>}
+<section><h2>Контрагенты</h2><div class="actions"><label>Поиск по имени<input @bind="query" @bind:event="oninput" /></label><label><span>Только просроченные</span><input type="checkbox" @bind="overdueOnly" /></label><button @onclick="Refresh">Обновить</button></div><div class="scroll"><table><thead><tr><th>Имя / телефон</th><th>Остаток, ₽</th><th>Срок</th><th>Статус</th><th>Дни / интервал</th><th>Действия</th></tr></thead><tbody>
+@foreach(var r in Visible()) {<tr><td>@r.Debtor.Name<small>@r.Debtor.Phone</small></td><td>@M(r.Debtor.Balance)</td><td>@r.Debtor.DueDate.ToString("dd.MM.yyyy")</td><td class="@(r.Days>0?"negative":"")">@r.Status</td><td>@r.Days / @r.Bucket</td><td><button class="secondary" @onclick="()=>Select(r.Debtor)">Открыть</button></td></tr>}
+</tbody></table></div>@if(!Visible().Any()){<p>Ничего не найдено</p>}</section>
+<section><h2>@(selected==0?"Новый контрагент":"Карточка контрагента")</h2><div class="fields"><label>Имя<input @bind="name" @bind:event="oninput" /></label><label>Телефон<input @bind="phone" @bind:event="oninput" /></label><label>Срок возврата<input type="date" @bind="due" /></label>@if(selected==0){<label>Сумма долга, ₽<input @bind="amount" @bind:event="oninput" inputmode="decimal" /></label>}</div><div class="actions"><button @onclick="Save">@(selected==0?"Добавить":"Сохранить изменения")</button><button class="secondary" @onclick="Reset">Новая карточка</button></div>
+@if(selected!=0){<h3>Внести платёж</h3><div class="actions"><label>Платёж, ₽<input @bind="payment" @bind:event="oninput" inputmode="decimal" /></label><button @onclick="Pay">Внести платёж</button><button class="secondary" @onclick="Archive">Архивировать погашенный долг</button></div><p class="muted">Платёж сверх остатка отклоняется. Сумма долга не редактируется вручную.</p><h3>История платежей</h3><table><thead><tr><th>Дата</th><th>Сумма, ₽</th></tr></thead><tbody>@foreach(var x in payments){<tr><td>@x.Date.ToString("dd.MM.yyyy")</td><td>@M(x.Amount)</td></tr>}</tbody></table>}
+</section></main>
+@code {
+ long actor,selected;DateOnly today=DateOnly.FromDateTime(DateTime.UtcNow),due=DateOnly.FromDateTime(DateTime.UtcNow);
+ string name="",phone="",amount="",payment="",query="";bool overdueOnly;string? error;Portfolio? summary;IReadOnlyList<DebtPayment> payments=Array.Empty<DebtPayment>();
+ protected override async Task OnInitializedAsync(){var state=await Authentication.GetAuthenticationStateAsync();actor=long.Parse(state.User.FindFirstValue(ClaimTypes.NameIdentifier)!);Refresh();}
+ static string M(decimal x)=>x.ToString("N2",CultureInfo.GetCultureInfo("ru-RU"));
+ static decimal Number(string s){if(!decimal.TryParse(s.Trim().Replace(',','.'),NumberStyles.AllowLeadingSign|NumberStyles.AllowDecimalPoint,CultureInfo.InvariantCulture,out var x))throw new ArgumentException("Сумма: введите число, например 250,15");return x;}
+ IEnumerable<DebtAnalysis> Visible()=>summary?.Rows.Where(r=>r.Debtor.Name.Contains(query,StringComparison.OrdinalIgnoreCase)&&(!overdueOnly||r.Days>0))??Enumerable.Empty<DebtAnalysis>();
+ void Attempt(Action a){error=null;try{a();}catch(ArgumentException e){error=e.Message;}catch(UnauthorizedAccessException e){error=e.Message;}catch(Exception){error="Не удалось выполнить операцию. Проверьте доступ к базе данных.";}}
+ void Load(){today=DateOnly.FromDateTime(DateTime.UtcNow);summary=Service.Analyze(actor,today);if(selected!=0)payments=Service.Payments(actor,selected);}
+ void Refresh()=>Attempt(Load);
+ void Select(Debtor d){selected=d.Id;name=d.Name;phone=d.Phone;due=d.DueDate;payment="";Attempt(()=>payments=Service.Payments(actor,selected));}
+ void Reset(){selected=0;name=phone=amount=payment="";due=today;payments=Array.Empty<DebtPayment>();error=null;}
+ void Save()=>Attempt(()=>{if(selected==0)Service.Add(actor,name,phone,Number(amount),DateOnly.FromDateTime(DateTime.UtcNow),due);else Service.Edit(actor,selected,name,phone,due);Load();});
+ void Pay()=>Attempt(()=>{Service.Pay(actor,selected,Number(payment),DateOnly.FromDateTime(DateTime.UtcNow));payment="";Load();});
+ void Archive()=>Attempt(()=>{Service.Archive(actor,selected);Reset();Load();});
+}

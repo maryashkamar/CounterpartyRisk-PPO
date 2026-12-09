@@ -1,0 +1,35 @@
+@startuml
+entity Accounts {
+ Id : INTEGER PK
+ Login : TEXT UNIQUE
+ Hash : TEXT
+ Role : TEXT
+ Active : INTEGER
+}
+entity Debtors {
+ Id : INTEGER PK
+ Name : TEXT
+ Phone : TEXT
+ OriginalCents : INTEGER
+ Cents : INTEGER
+ Created : TEXT
+ Due : TEXT
+ Archived : INTEGER
+}
+entity Payments {
+ Id : INTEGER PK
+ DebtorId : INTEGER FK
+ Cents : INTEGER
+ Date : TEXT
+ Actor : INTEGER FK
+}
+entity Audit {
+ Id : INTEGER PK
+ Actor : INTEGER FK
+ Action : TEXT
+ Time : TEXT
+}
+Accounts ||--o{ Payments : Actor
+Accounts ||--o{ Audit : Actor
+Debtors ||--o{ Payments : DebtorId
+@enduml

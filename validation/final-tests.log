@@ -1,0 +1,15 @@
+  Определение проектов для восстановления...
+  Все проекты обновлены для восстановления.
+  Findirector.Domain -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/CounterpartyRisk.PPO/src/Findirector.Domain/bin/Debug/net10.0/Findirector.Domain.dll
+  Findirector.Application -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/CounterpartyRisk.PPO/src/Findirector.Application/bin/Debug/net10.0/Findirector.Application.dll
+  Findirector.Infrastructure -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/CounterpartyRisk.PPO/src/Findirector.Infrastructure/bin/Debug/net10.0/Findirector.Infrastructure.dll
+  Findirector.Tests -> /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/CounterpartyRisk.PPO/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll
+Тестовый запуск для /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/CounterpartyRisk.PPO/tests/Findirector.Tests/bin/Debug/net10.0/Findirector.Tests.dll (.NETCoreApp,Version=v10.0)
+Версия VSTest 18.0.1 (arm64)
+
+Запуск выполнения тестов; подождите...
+Общее количество тестовых файлов (1), соответствующих указанному шаблону.
+Внимание! Перезапись файла с результатами: /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/CounterpartyRisk.PPO/validation/results.trx
+Файл результатов: /Users/marianna/Documents/Codex/2026-11-17/https-drive-google-com-drive-u-2/CounterpartyRisk.PPO/validation/results.trx
+
+Пройден!   : не пройдено     0, пройдено    67, пропущено     0, всего    67, длительность 1 s. - Findirector.Tests.dll (net10.0)
